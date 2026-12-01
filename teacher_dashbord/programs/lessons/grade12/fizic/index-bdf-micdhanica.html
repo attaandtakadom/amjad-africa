@@ -636,23 +636,34 @@
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="nav-container">
+  <nav class="navbar" >
+    <div class="nav-container" >
       <div class="tabs-bar" id="tabsBar"></div>
-      <div class="actions-bar">
+      <div class="actions-bar" >
         <button class="print-btn" onclick="window.print()">
           <span>🖨️</span>
           <span>طباعة / حفظ كـ PDF</span>
         </button>
       </div>
 
+   
 
-<div class="actions-bar">
-        <button class="print-btn" onclick=openGoogleDrivePdf()>
+<div class="actions-bar" >
+        <button class="print-btn" onclick=openGoogleDrivePdf() >
           <span>🖨️</span>
           <span>طباعة / تنزيل كـ PDF</span>
         </button>
       </div>
+
+
+
+<div class="actions-bar" >
+        <button class="print-btn" onclick=openGoogleDrivePdf1()>
+          <span>🖨️</span>
+          <span>طباعة / تنزيل نسخة موبايل كـ PDF</span>
+        </button>
+      </div>
+
  <a href="../../../../../althanaoya/fizic/mikanika-dashbord.html" class="print-btn">⚙️ لوحة التحكم</a>
 
     </div>
@@ -1441,7 +1452,6 @@
     }
 
 
-
     // ===== دالة الطباعة العامة المحدثة والشاملة (Smart Print) =====
 function openGoogleDrivePdf() {
     // رابط Google Drive الخاص بك محولاً لنمط المعاينة المباشرة (/preview)
@@ -1450,6 +1460,19 @@ function openGoogleDrivePdf() {
     // فتح الملف في نافذة/تبويب جديد
     window.open(pdfUrl, '_blank');
 }
+
+
+
+    // ===== دالة الطباعة العامة المحدثة والشاملة (Smart Print) =====
+function openGoogleDrivePdf1() {
+    // رابط Google Drive الخاص بك محولاً لنمط المعاينة المباشرة (/preview)
+    const pdfUrl = "https://drive.google.com/file/d/1P_tuPcZi15TbAF_k7ts_t_6qSqHKd1xK/view?usp=sharing";
+ 
+
+    // فتح الملف في نافذة/تبويب جديد
+    window.open(pdfUrl, '_blank');
+}
+
 
     function buildCoverHTML(cover) {
       return `
