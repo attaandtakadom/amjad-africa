@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>محاكي فيجوال بيسك</title>
+<title>محاكي فيجوال بيزك</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:#d4d0c8;font:12px Tahoma,"Segoe UI",Arial,sans-serif;color:#000;display:flex;flex-direction:column;min-height:600px;user-select:none;overflow:auto}
-#top{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:bold;padding:3px 8px}
+#top{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:bold;padding:3px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #menu{display:flex;gap:2px;padding:1px 4px;position:relative;z-index:50;flex-wrap:wrap}
 .mi{position:relative;padding:3px 8px;cursor:pointer}.mi:hover,.mi.o{background:#0a246a;color:#fff}
 .dd{display:none;position:absolute;left:0;top:100%;background:#d4d0c8;color:#000;min-width:240px;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:2px}
@@ -30,7 +30,7 @@ body{background:#d4d0c8;font:12px Tahoma,"Segoe UI",Arial,sans-serif;color:#000;
 .tl.on{border-color:#808080 #fff #fff #808080;background:#eee}
 #cen{flex:1;background:#808080;overflow:auto;padding:12px;min-width:0;display:flex;flex-direction:column;border:2px solid;border-color:#808080 #fff #fff #808080}
 #formwin{align-self:flex-start;background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:3px;max-width:100%}
-.tbar{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:bold;padding:2px 6px}
+.tbar{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:bold;padding:2px 6px;direction:ltr;text-align:left}
 #form{position:relative;overflow:hidden;margin-top:3px;border:1px solid #404040;max-width:100%}
 .design #form,.fm{background-image:radial-gradient(#000 .7px,transparent .8px);background-size:8px 8px}
 .c{position:absolute;z-index:1;display:flex}
@@ -62,6 +62,8 @@ body{background:#d4d0c8;font:12px Tahoma,"Segoe UI",Arial,sans-serif;color:#000;
 #code{flex:1;border:2px solid;border-color:#808080 #fff #fff #808080;font:14px Consolas,"Courier New",monospace;white-space:pre;tab-size:4;resize:none;direction:ltr;user-select:text;outline:0;margin-top:2px}
 #rt{width:240px;display:flex;flex-direction:column;gap:3px;flex-shrink:0}
 #rt.all-hidden{display:none}
+.tree-node{padding:2px 4px;cursor:pointer;direction:ltr;text-align:left}
+.tree-node.active{background:#0a246a;color:#fff}
 #pg table{width:100%;border-collapse:collapse}
 #pg td{border:1px solid #d4d0c8;padding:0 3px;height:20px;white-space:nowrap}
 #pg td input,#pg td select{width:100%;border:0;font:inherit;padding:0;background:transparent;user-select:text;color:#000}
@@ -76,111 +78,14 @@ body{background:#d4d0c8;font:12px Tahoma,"Segoe UI",Arial,sans-serif;color:#000;
 .dl{background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;min-width:300px;max-width:520px;padding:3px}
 .db{padding:14px;display:flex;gap:12px;align-items:flex-start;user-select:text;white-space:pre-wrap}
 .dl input{user-select:text}.bt{display:flex;gap:8px;justify-content:center;padding:6px}.bt button{min-width:72px}.ic{font-size:26px}
-#sheet {
-  display: none;
-}
+#sheet{display:none}
+#sheet h2{text-align:center;margin:0 0 8px}#sheet h3{margin:14px 0 6px}
+#sheet .meta{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding:6px 0;gap:8px;flex-wrap:wrap}
+#sheet table{border-collapse:collapse;width:100%;direction:ltr}#sheet td,#sheet th{border:1px solid #000;padding:4px 6px;text-align:center;font-size:12px}
+#sheet pre{direction:ltr;text-align:left;border:1px solid #888;padding:8px;font:12px Consolas,monospace;white-space:pre-wrap}
+.wt{display:inline-block;border:2px solid #000;background:#d4d0c8;direction:ltr;text-align:left}
+.wt .fm{position:relative;overflow:hidden}
 
-#sheet h2 {
-  text-align: center;
-  margin: 0 0 8px;
-}
-
-#sheet h3 {
-  margin: 14px 0 6px;
-}
-
-#sheet .meta {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 2px solid #000;
-  padding: 6px 0;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-#sheet table {
-  border-collapse: collapse;
-  width: 100%;
-  direction: ltr;
-}
-
-#sheet td, #sheet th {
-  border: 1px solid #000;
-  padding: 4px 6px;
-  text-align: center;
-  font-size: 12px;
-}
-
-#sheet pre {
-  direction: ltr;
-  text-align: left;
-  border: 1px solid #888;
-  padding: 8px;
-  font: 12px Consolas, monospace;
-  white-space: pre-wrap;
-}
-
-.wt {
-  display: inline-block;
-  border: 2px solid #000;
-  background: #d4d0c8;
-  direction: ltr;
-  text-align: left;
-}
-
-.wt .tbar {
-  background: linear-gradient(90deg, #0a246a, #a6caf0);
-  color: #fff;
-  font-weight: bold;
-  padding: 2px 6px;
-  direction: ltr;
-  text-align: left;
-}
-
-.wt .fm {
-  position: relative;
-  overflow: hidden;
-  background-image: radial-gradient(#000 .7px, transparent .8px);
-  background-size: 8px 8px;
-}
-
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 10mm;
-  }
-
-  body > *:not(#sheet) {
-    display: none !important;
-  }
-
-  html, body {
-    height: auto;
-    overflow: visible;
-    min-width: 0;
-    background: #fff;
-  }
-
-  #sheet {
-    display: block !important;
-    direction: rtl;
-    font: 14px Arial, sans-serif;
-    background: #fff;
-    color: #000;
-    padding: 4mm;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  #pf {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    overflow: visible;
-    padding: 6px 0;
-  }
-}
-/* Mobile Responsive Layout so Form1 is not covered by right panels */
 @media (max-width: 768px){
   body{min-width:0;height:auto;overflow:auto}
   #main{flex-direction:column;overflow:visible}
@@ -190,38 +95,42 @@ body{background:#d4d0c8;font:12px Tahoma,"Segoe UI",Arial,sans-serif;color:#000;
   #rt{width:100%}
   #pg{max-height:220px}
 }
+
 @media print{
   @page{size:A4 portrait;margin:10mm}
   body>*:not(#sheet){display:none!important}
   html,body{height:auto;overflow:visible;min-width:0;background:#fff}
-  #sheet{display:block;direction:rtl;font:14px Arial,sans-serif;background:#fff;color:#000;padding:4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #sheet{display:block!important;direction:rtl;font:14px Arial,sans-serif;background:#fff;color:#000;padding:4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #pf{display:flex;justify-content:center;align-items:flex-start;overflow:visible;padding:6px 0}
 }
-</style></head>
+</style>
+</head>
 <body class="design">
 <input type="file" id="picPicker" accept="image/*" style="display:none">
-
-<div id="top" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+<div id="top">
   <div>Project1 - Visual Basic Simulator <span id="mode">[design]</span> · محاكي فيجوال بيزك</div>
   <button type="button" class="tbtn" onclick="goBackDashboard()">↩ رجوع للوحة التحكم</button>
 </div>
-
-
-<div id="menu"></div><div id="tb"></div>
+<div id="menu"></div>
+<div id="tb"></div>
 <div id="main">
- <div class="pn" style="width:80px"><div class="pt"><span>Toolbox</span></div><div id="tx"></div></div>
- <div id="cen">
-  <div id="formwin"><div class="tbar" id="ftitle"></div><div id="form"><div id="pr"></div></div></div>
-  <div id="codewin"><div class="tbar">Project1 - Code</div>
-   <div style="display:flex;gap:6px;padding:3px 0"><select id="co" style="flex:1"></select><select id="cp" style="flex:1"></select></div>
-   <textarea id="code" spellcheck="false"></textarea></div>
- </div>
- <div id="rt">
-  <div class="pn" id="winExplorer" style="height:150px"><div class="pt"><span>Project Explorer</span><button class="pclose" title="إغلاق النافذة (يمكن إظهارها من View)" onclick="toggleWin('explorer',false)">×</button></div><div class="bd" id="ex"></div></div>
-  <div class="pn" id="winProps" style="flex:1"><div class="pt"><span>Properties</span><button class="pclose" title="إغلاق النافذة (يمكن إظهارها من View)" onclick="toggleWin('props',false)">×</button></div><select id="os"></select><div class="bd" id="pg"></div></div>
-  <div class="pn" id="winLayout" style="height:140px"><div class="pt"><span>Form Layout</span><button class="pclose" title="إغلاق النافذة (يمكن إظهارها من View)" onclick="toggleWin('layout',false)">×</button></div><div class="scr" id="layoutScr"><div id="lf"></div></div></div>
- </div>
+  <div class="pn" id="winToolbox" style="width:80px"><div class="pt"><span>Toolbox</span></div><div id="tx"></div></div>
+  <div id="cen">
+    <div id="formwin"><div class="tbar" id="ftitle"></div><div id="form"><div id="pr"></div></div></div>
+    <div id="codewin"><div class="tbar">Project1 - Code</div>
+      <div style="display:flex;gap:6px;padding:3px 0"><select id="co" style="flex:1"></select><select id="cp" style="flex:1"></select></div>
+      <textarea id="code" spellcheck="false"></textarea>
+    </div>
+  </div>
+  <div id="rt">
+    <div class="pn" id="winExplorer" style="height:150px"><div class="pt"><span>Project Explorer</span><button type="button" class="pclose" title="إغلاق النافذة" onclick="toggleWin('explorer',false)">×</button></div><div class="bd" id="ex"></div></div>
+    <div class="pn" id="winProps" style="flex:1"><div class="pt"><span>Properties</span><button type="button" class="pclose" title="إغلاق النافذة" onclick="toggleWin('props',false)">×</button></div><select id="os"></select><div class="bd" id="pg"></div></div>
+    <div class="pn" id="winLayout" style="height:140px"><div class="pt"><span>Form Layout</span><button type="button" class="pclose" title="إغلاق النافذة" onclick="toggleWin('layout',false)">×</button></div><div class="scr" id="layoutScr"><div id="lf"></div></div></div>
+  </div>
 </div>
-<div id="st"></div><div id="sheet"></div>
+<div id="st"></div>
+<div id="sheet"></div>
+
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T={
@@ -248,51 +157,30 @@ const TN={
   timer:"Timer",dir:"DirListBox",file:"FileListBox",image:"Image",data:"Data",ole:"OLE"
 };
 const EV={
-  form:["Load","Click","DblClick"],
-  label:["Click","DblClick"],
-  text:["Change","Click"],
-  button:["Click"],
-  check:["Click"],
-  option:["Click"],
-  frame:["Click"],
-  list:["Click","DblClick"],
-  combo:["Click","Change"],
-  picture:["Click","DblClick"],
-  hscroll:["Change","Click"],
-  timer:["Timer"],
-  dir:["Click","Change"],
-  file:["Click","DblClick"],
-  image:["Click","DblClick"],
-  data:["Click"],
-  ole:["Click","DblClick"]
+  form:["Load","Click","DblClick"],label:["Click","DblClick"],text:["Change","Click"],button:["Click"],
+  check:["Click"],option:["Click"],frame:["Click"],list:["Click","DblClick"],combo:["Click","Change"],
+  picture:["Click","DblClick"],hscroll:["Change","Click"],timer:["Timer"],dir:["Click","Change"],
+  file:["Click","DblClick"],image:["Click","DblClick"],data:["Click"],ole:["Click","DblClick"]
 };
 const TOOLS=[
-  ["","↖","Pointer"],
-  ["label","A","Label"],
-  ["text","ab","TextBox"],
-  ["button","▭","CommandButton"],
-  ["check","☑","CheckBox"],
-  ["option","◉","OptionButton"],
-  ["frame","▢","Frame"],
-  ["list","☰","ListBox"],
-  ["combo","▾","ComboBox"],
-  ["picture","🖼️","PictureBox"],
-  ["hscroll","↔","HScrollBar"],
-  ["timer","⏱️","Timer"],
-  ["dir","📁","DirListBox"],
-  ["file","📄","FileListBox"],
-  ["image","🌄","Image"],
-  ["data","🗄️","Data"],
-  ["ole","OLE","OLE"]
+  ["","↖","Pointer"],["label","A","Label"],["text","ab","TextBox"],["button","▭","CommandButton"],
+  ["check","☑","CheckBox"],["option","◉","OptionButton"],["frame","▢","Frame"],["list","☰","ListBox"],
+  ["combo","▾","ComboBox"],["picture","🖼️","PictureBox"],["hscroll","↔","HScrollBar"],["timer","⏱️","Timer"],
+  ["dir","📁","DirListBox"],["file","📄","FileListBox"],["image","🌄","Image"],["data","🗄️","Data"],["ole","OLE","OLE"]
 ];
-let M,sel,tool=null,running=false,snap,P,cnt={},last={},timers=[];
+
+let M,sel,tool=null,running=false,snap,P,cnt={},last={},timers=[],clipBoard=null;
 let winState={explorer:true,props:true,layout:true},pendingPicCtrl=null;
 const F=$("#form"),PR=$("#pr"),sn=v=>Math.round(v/8)*8,elOf=c=>F.querySelector(`[data-n="${c.name}"]`);
+
+function goBackDashboard(){
+  if(window.history.length>1)window.history.back();
+  else window.location.href="../../../index.html";
+}
 
 function dlg(t,h,b){return new Promise(r=>{const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class=dl><div class=tbar>${esc(t)}</div><div class=db>${h}</div><div class=bt>${b.map((x,i)=>`<button class=tbtn data-i=${i}>${x}</button>`).join("")}</div></div>`;document.body.append(o);o.onclick=e=>{const k=e.target.closest("button");if(k){o.remove();r({i:+k.dataset.i,o})}};o.onkeydown=e=>{if(e.key=="Enter")o.querySelector("button").click()};(o.querySelector("input")||o.querySelector("button")).focus()})}
 function drag(e,fn,done){const sx=e.clientX,sy=e.clientY,mv=ev=>fn(ev.clientX-sx,ev.clientY-sy),up=()=>{removeEventListener("mousemove",mv);removeEventListener("mouseup",up);done&&done()};addEventListener("mousemove",mv);addEventListener("mouseup",up);e.preventDefault()}
 
-/* ---------- window visibility (Explorer / Properties / Form Layout) ---------- */
 function applyMobilePanels(){if(window.innerWidth<=768){winState.explorer=false;winState.layout=false}syncWins()}
 function toggleWin(k,force){winState[k]=typeof force==="boolean"?force:!winState[k];syncWins()}
 function syncWins(){
@@ -303,14 +191,13 @@ function syncWins(){
   renderMenus();
 }
 
-/* ---------- project explorer ---------- */
 function renderExplorer(){
   const ex=$("#ex");
   if(!ex||!M)return;
   const fSel=sel==="form"||!sel;
   ex.innerHTML=
-    `<div style="padding:2px 4px;font-weight:bold;color:#0a246a">📁 Project1 (Project1.vbp)</div>`+
-    `<div style="padding:2px 14px;color:#404040">📁 Forms</div>`+
+    `<div style="padding:2px 4px;font-weight:bold;color:#0a246a;direction:ltr;text-align:left">📁 Project1 (Project1.vbp)</div>`+
+    `<div style="padding:2px 14px;color:#404040;direction:ltr;text-align:left">📁 Forms</div>`+
     `<div class="tree-node${fSel?" active":""}" style="padding-left:24px" onclick="select('form')" ondblclick="if(!running)showCode('Form')">📄 ${esc(M.form.name)} (${esc(M.form.name)}.frm)</div>`+
     M.ctrls.map(c=>
       `<div class="tree-node${sel===c?" active":""}" style="padding-left:34px" onclick="selectByName('${esc(c.name)}')" ondblclick="if(!running)showCode('${esc(c.name)}')">▪ ${esc(c.name)} (${TN[c.type]})</div>`
@@ -322,7 +209,6 @@ function selectByName(name){
   if(found)select(found);
 }
 
-/* ---------- picture upload for PictureBox & Image ---------- */
 $("#picPicker").onchange=e=>{
   const file=e.target.files&&e.target.files[0],c=pendingPicCtrl;
   pendingPicCtrl=null;$("#picPicker").value="";
@@ -333,7 +219,6 @@ $("#picPicker").onchange=e=>{
 };
 function pickPicture(c){pendingPicCtrl=c;$("#picPicker").click()}
 
-/* ---------- timers during Run mode ---------- */
 function clearRunTimers(){timers.forEach(id=>clearInterval(id));timers=[]}
 function startRunTimers(){
   clearRunTimers();
@@ -345,7 +230,7 @@ function startRunTimers(){
   });
 }
 
-/* ---------- model / design surface ---------- */
+function newP(){stop();M={form:{name:"Form1",caption:"Form1",backcolor:"#f0f0f0",width:480,height:320},ctrls:[],code:""};cnt={};$("#code").value="";sel="form";fmt();draw();props();showView("obj")}
 function fmt(){const f=M.form;Object.assign(F.style,{width:f.width+"px",height:f.height+"px",backgroundColor:f.backcolor});$("#ftitle").textContent=f.caption;const lf=$("#lf");lf.style.width=Math.min(72,Math.max(20,f.width/10.24))+"%";lf.style.height=Math.min(72,Math.max(16,f.height/7.68))+"%"}
 function add(t,x,y,w,h,o){const k=T[t];cnt[t]=(cnt[t]||0)+1;const n=k.p+cnt[t];
  const c={type:t,name:n,left:Math.max(0,x),top:Math.max(0,y),width:w||k.w,height:h||k.h,backcolor:["text","list","combo","picture","dir","file"].includes(t)?"#ffffff":t=="button"?"#d4d0c8":"",forecolor:"#000000",fontsize:13,enabled:true,visible:true};
@@ -376,24 +261,12 @@ function mk(c){
     const cls=t=="picture"?"picbox":"imgctl",st=c.stretch!==false?" stretch":"";
     d.innerHTML=c.picture?`<div class="${cls}${st}"><img src="${c.picture}" alt="${esc(c.picName||c.name)}"></div>`:`<div class="${cls}${st}"><div class=pic-ph>${esc(c.name)}<br><span style="color:#666">Picture</span></div></div>`;
   }
-  else if(t=="hscroll"){
-    d.innerHTML=`<input type=range min="${c.min??0}" max="${c.max??100}" value="${c.value??50}"${dis}>`;
-  }
-  else if(t=="timer"){
-    d.innerHTML=`<div class=tmrbox>⏱️<span>${esc(c.name)}</span></div>`;
-  }
-  else if(t=="dir"){
-    d.innerHTML=`<div class=dirbox><div style="color:#b8860b;font-weight:bold">📁 C:\\</div><div style="padding-left:8px;color:#d4a017">📁 VB6</div></div>`;
-  }
-  else if(t=="file"){
-    d.innerHTML=`<div class=filebox><div>📄 Form1.frm</div><div>📄 Project1.vbp</div></div>`;
-  }
-  else if(t=="data"){
-    d.innerHTML=`<div class=databox><span>|&lt;</span><span>&lt;</span><span style="flex:1;text-align:center;background:#fff">${esc(c.name)}</span><span>&gt;</span><span>&gt;|</span></div>`;
-  }
-  else if(t=="ole"){
-    d.innerHTML=`<div class=olebox>OLE · ${esc(c.name)}</div>`;
-  }
+  else if(t=="hscroll")d.innerHTML=`<input type=range min="${c.min??0}" max="${c.max??100}" value="${c.value??50}"${dis}>`;
+  else if(t=="timer")d.innerHTML=`<div class=tmrbox>⏱️<span>${esc(c.name)}</span></div>`;
+  else if(t=="dir")d.innerHTML=`<div class=dirbox><div style="color:#b8860b;font-weight:bold">📁 C:\\</div><div style="padding-left:8px;color:#d4a017">📁 VB6</div></div>`;
+  else if(t=="file")d.innerHTML=`<div class=filebox><div>📄 Form1.frm</div><div>📄 Project1.vbp</div></div>`;
+  else if(t=="data")d.innerHTML=`<div class=databox><span>|&lt;</span><span>&lt;</span><span style="flex:1;text-align:center;background:#fff">${esc(c.name)}</span><span>&gt;</span><span>&gt;|</span></div>`;
+  else if(t=="ole")d.innerHTML=`<div class=olebox>OLE · ${esc(c.name)}</div>`;
 
   if(!running&&sel===c){
     d.classList.add("sel");
@@ -415,28 +288,25 @@ function mk(c){
 }
 
 const rd1=c=>{const o=elOf(c);o&&o.replaceWith(mk(c))};
-function draw(){
-  [...F.children].forEach(x=>x!==PR&&x.remove());
-  M.ctrls.forEach(c=>F.insertBefore(mk(c),PR));
-  status();
-  renderExplorer();
-}
-
-function newP(){
-  stop();
-  M={form:{name:"Form1",caption:"Form1",backcolor:"#f0f0f0",width:480,height:320},ctrls:[],code:""};
-  cnt={};
-  $("#code").value="";
-  sel="form";
-  fmt();
-  draw();
-  props();
-  showView("obj");
-}
+function draw(){[...F.children].forEach(x=>x!==PR&&x.remove());M.ctrls.forEach(c=>F.insertBefore(mk(c),PR));status();renderExplorer()}
 function place(c){const e=elOf(c);e&&Object.assign(e.style,{left:c.left+"px",top:c.top+"px",width:c.width+"px",height:c.height+"px"});status()}
 function status(){$("#st").textContent=running?"Running... / قيد التشغيل":sel&&sel!="form"?`${sel.name}    Left: ${sel.left}   Top: ${sel.top}   Width: ${sel.width}   Height: ${sel.height}`:"Ready - اسحب الأدوات من Toolbox إلى الفورم، وانقر مرتين على الأداة لكتابة الكود"}
 function select(x){sel=x;draw();props()}
 function del(){if(running||!sel||sel=="form")return;M.ctrls=M.ctrls.filter(c=>c!==sel);select("form")}
+
+function copyCtrl(){if(running||!sel||sel==="form")return;clipBoard=JSON.parse(JSON.stringify(sel));$("#st").textContent=`Copied ${sel.name}`}
+function cutCtrl(){if(running||!sel||sel==="form")return;clipBoard=JSON.parse(JSON.stringify(sel));M.ctrls=M.ctrls.filter(c=>c!==sel);select("form");$("#st").textContent=`Cut ${clipBoard.name}`}
+function pasteCtrl(){
+  if(running||!clipBoard)return;
+  const src=JSON.parse(JSON.stringify(clipBoard)),t=src.type;
+  cnt[t]=(cnt[t]||0)+1;
+  const newName=((T[t]&&T[t].p)||t)+cnt[t];
+  const pasted={...src,name:newName,left:Math.min(Math.max(0,(M.form.width||480)-(src.width||80)),(src.left||0)+16),top:Math.min(Math.max(0,(M.form.height||320)-(src.height||24)),(src.top||0)+16)};
+  if(["label","button","check","option","frame"].includes(t))pasted.caption=newName;
+  if(t=="text"||t=="combo")pasted.text=newName;
+  M.ctrls.push(pasted);clipBoard=JSON.parse(JSON.stringify(pasted));select(pasted);
+}
+
 function setTool(t){tool=t||null;document.querySelectorAll(".tl").forEach(b=>b.classList.toggle("on",(b.dataset.t||null)==tool));F.style.cursor=tool?"crosshair":""}
 
 F.onmousedown=e=>{if(running)return;const h=e.target.closest(".h"),d=e.target.closest(".c");
@@ -455,52 +325,39 @@ F.onclick=()=>running&&disp("form_click");
 F.ondragover=e=>e.preventDefault();
 F.ondrop=e=>{e.preventDefault();const t=e.dataTransfer.getData("text");if(!T[t]||running)return;const r=F.getBoundingClientRect();add(t,sn(e.clientX-r.left),sn(e.clientY-r.top))};
 
-/* Form Layout drag */
 $("#lf").onmousedown=e=>{
   const scr=$("#layoutScr"),lf=$("#lf"),r=scr.getBoundingClientRect();
-  drag(e,(dx,dy)=>{
+  drag(e,()=>{
     const nx=Math.max(0,Math.min(scr.clientWidth-lf.offsetWidth,e.clientX-r.left-lf.offsetWidth/2));
     const ny=Math.max(0,Math.min(scr.clientHeight-lf.offsetHeight,e.clientY-r.top-lf.offsetHeight/2));
     lf.style.transform="none";lf.style.left=nx+"px";lf.style.top=ny+"px";
   });
 };
 
-/* ---------- properties ---------- */
 function props(){const f=sel=="form"||!sel,c=f?M.form:sel;
  $("#os").innerHTML=[`<option${f?" selected":""}>${esc(M.form.name)} Form</option>`,...M.ctrls.map(x=>`<option${x===c?" selected":""}>${esc(x.name)} ${TN[x.type]}</option>`)].join("");
  const ks=f?["name","caption","backcolor","width","height"]:["name",...["caption","text","value","interval","items","picture","stretch"].filter(k=>c[k]!==undefined),"left","top","width","height","backcolor","forecolor","fontsize","enabled","visible"];
  $("#pg").innerHTML="<table>"+ks.map(k=>{
-  let v=c[k],i;
-  if(k=="items")v=v.join(",");
-  const a=`data-k=${k}`,chk=k=="value"&&c.type=="check";
-  if(k=="picture"){
-    i=`<div class=pic-prop-wrap><span class=pic-prop-name title="${esc(c.picName||"(None)")}">${esc(c.picture?(c.picName||"Image"):"(None)")}</span><button type=button class=pic-prop-btn data-pickpic="1">...</button></div>`;
-  }else if(k=="stretch"){
-    i=`<select ${a}><option${c.stretch!==false?" selected":""} value="true">True</option><option${c.stretch===false?" selected":""} value="false">False</option></select>`;
-  }else if(/color/.test(k)){
-    i=`<input type=color ${a} value="${v||"#f0f0f0"}">`;
-  }else if(typeof v=="boolean"||chk){
-    i=`<select ${a}>${(chk?[0,1]:["True","False"]).map(o=>`<option${(chk?v==o:String(v)==o.toLowerCase())?" selected":""}>${o}</option>`).join("")}</select>`;
-  }else{
-    i=`<input ${a} value="${esc(v)}">`;
-  }
+  let v=c[k],i;if(k=="items")v=v.join(",");const a=`data-k=${k}`,chk=k=="value"&&c.type=="check";
+  if(k=="picture")i=`<div class=pic-prop-wrap><span class=pic-prop-name title="${esc(c.picName||"(None)")}">${esc(c.picture?(c.picName||"Image"):"(None)")}</span><button type=button class=pic-prop-btn data-pickpic="1">...</button></div>`;
+  else if(k=="stretch")i=`<select ${a}><option${c.stretch!==false?" selected":""} value="true">True</option><option${c.stretch===false?" selected":""} value="false">False</option></select>`;
+  else if(/color/.test(k))i=`<input type=color ${a} value="${v||"#f0f0f0"}">`;
+  else if(typeof v=="boolean"||chk)i=`<select ${a}>${(chk?[0,1]:["True","False"]).map(o=>`<option${(chk?v==o:String(v)==o.toLowerCase())?" selected":""}>${o}</option>`).join("")}</select>`;
+  else i=`<input ${a} value="${esc(v)}">`;
   const lbl={name:"(Name)",backcolor:"BackColor",forecolor:"ForeColor",fontsize:"FontSize",items:"List",picture:"Picture",stretch:"Stretch",interval:"Interval"}[k]||(k[0].toUpperCase()+k.slice(1));
   return`<tr><td>${lbl}</td><td>${i}</td></tr>`}).join("")+"</table>";
-  const pb=$("#pg").querySelector("[data-pickpic]");
-  if(pb)pb.onclick=()=>pickPicture(c);
+ const pb=$("#pg").querySelector("[data-pickpic]");if(pb)pb.onclick=()=>pickPicture(c);
 }
-
 $("#os").onchange=e=>{if(!running){const i=e.target.selectedIndex;select(i?M.ctrls[i-1]:"form")}};
 $("#pg").onchange=e=>{const el=e.target,k=el.dataset.k;if(!k||running)return;let v=el.value;const f=sel=="form"||!sel,c=f?M.form:sel;
- if(k=="name"){if(!/^[A-Za-z_]\w*$/.test(v)||[M.form.name,...M.ctrls.map(o=>o.name)].some(n=>n.toLowerCase()==v.toLowerCase()&&n!==c.name)){dlg("Name","<div class=ic>⚠</div><div>اسم غير صالح أو مكرر / Invalid or duplicate name</div>",["OK"]);props();return}c.name=v}
+ if(k=="name"){if(!/^[A-Za-z_]\w*$/.test(v)||[M.form.name,...M.ctrls.map(o=>o.name)].some(n=>n.toLowerCase()==v.toLowerCase()&&n!==c.name)){dlg("Name","<div class=ic>⚠</div><div>اسم غير صالح أو مكرر</div>",["OK"]);props();return}c.name=v}
  else if(["left","top","width","height","fontsize","interval"].includes(k))c[k]=Math.max(k=="fontsize"?6:0,+v||0);
  else if(["enabled","visible","stretch"].includes(k))c[k]=v=="True"||v=="true";
  else if(k=="value")c.value=c.type=="check"?+v:(c.type=="hscroll"?+v:v=="True");
- else if(k=="items"){c.items=v?v.split(","):[]}
+ else if(k=="items")c.items=v?v.split(","):[];
  else c[k]=v;
  if(f)fmt();draw();props()};
 
-/* ---------- code window ---------- */
 function showView(v){$("#formwin").style.display=v=="obj"?"block":"none";$("#codewin").style.display=v=="code"?"flex":"none"}
 const evList=o=>EV[o=="Form"?"form":(M.ctrls.find(x=>x.name==o)||{}).type]||[];
 function fillCo(o,e){$("#co").innerHTML=["Form",...M.ctrls.map(c=>c.name)].map(n=>`<option value=${n}${n==o?" selected":""}>${n=="Form"?M.form.name:n}</option>`).join("");$("#cp").innerHTML=evList(o).map(x=>`<option${x==e?" selected":""}>${x}</option>`).join("")}
@@ -512,7 +369,6 @@ $("#co").onchange=e=>showCode(e.target.value);$("#cp").onchange=e=>showCode($("#
 $("#code").oninput=e=>M.code=e.target.value;
 $("#code").onkeydown=e=>{if(e.key=="Tab"){e.preventDefault();e.target.setRangeText("    ",e.target.selectionStart,e.target.selectionEnd,"end");M.code=e.target.value}};
 
-/* ---------- VB -> JS compiler ---------- */
 const sp=(s,c)=>{let d=0,q=0,p=[],b="";for(const x of s){if(x=='"')q^=1;if(!q){if(x=="(")d++;if(x==")")d--}if(x==c&&!d&&!q){p.push(b);b=""}else b+=x}p.push(b);return p};
 function compile(src,rt){
  const L=src.replace(/ _\r?\n/g," ").split(/\r?\n/),procs=new Set(["msgbox","inputbox"]),arrs=new Set(),evs=[],st=[];let cur=null,k=0;
@@ -557,7 +413,6 @@ function compile(src,rt){
  let f;try{f=new Function("rt",`with(rt){${js}\nreturn{${evs.join(",")}}}`)}catch(e){throw{msg:"Syntax error in code: "+e.message}}
  return f(rt)}
 
-/* ---------- runtime ---------- */
 function mkRt(){const rt={},num=x=>{const n=parseFloat(String(x).replace(/,/g,""));return isNaN(n)?0:n},fn=x=>typeof x=="number"?+x.toPrecision(12):x;
  Object.assign(rt,{vbinformation:64,vbcritical:16,vbexclamation:48,vbquestion:32,vbokonly:0,vbokcancel:1,vbyesno:4,vbyes:6,vbno:7,vbok:1,vbcancel:2,vbcrlf:"\n",vbnewline:"\n",vbchecked:1,vbunchecked:0,vbred:"#ff0000",vbgreen:"#00ff00",vbblue:"#0000ff",vbyellow:"#ffff00",vbwhite:"#ffffff",vbblack:"#000000",fmtn:fn,
   val:num,str:n=>(n>=0?" ":"")+n,len:s=>String(s).length,ucase:s=>String(s).toUpperCase(),lcase:s=>String(s).toLowerCase(),left:(s,n)=>String(s).slice(0,n),right:(s,n)=>n>0?String(s).slice(-n):"",mid:(s,a,l)=>String(s).substr(a-1,l??1e9),trim:s=>String(s).trim(),
@@ -580,118 +435,47 @@ function run(){if(running)return;let rt;snap=JSON.stringify([M.form,M.ctrls]);
  running=true;sel="form";document.body.className="run";$("#mode").textContent="[run]";PR.textContent="";showView("obj");draw();props();startRunTimers();disp("form_load")}
 function stop(){clearRunTimers();if(!running)return;running=false;[M.form,M.ctrls]=JSON.parse(snap);document.querySelectorAll(".ov").forEach(o=>o.remove());P=null;document.body.className="design";$("#mode").textContent="[design]";PR.textContent="";sel="form";fmt();draw();props()}
 
-/* ---------- print student work ---------- */
-async function printF() {
-  if (running) stop();
-  showView("obj");
+async function printF(){if(running)stop();showView("obj");
+ const r=await dlg("طباعة الفورم - Print Form",`<div dir=rtl style="line-height:2.1">اسم الطالب: <input id=sn dir=auto><br>الصف / الشعبة: <input id=sc dir=auto><br><label><input type=checkbox id=ic checked> طباعة الكود البرمجي</label><br><label><input type=checkbox id=ip checked> طباعة جدول خصائص الأدوات</label></div>`,["🖨 طباعة","إلغاء"]);
+ if(r.i)return;const g=id=>esc(r.o.querySelector("#"+id).value)||"..........",cb=id=>r.o.querySelector("#"+id).checked;
+ const w=document.createElement("div");w.className="wt";w.innerHTML=`<div class=tbar>${esc(M.form.caption)}</div>`;
+ const fc=document.createElement("div");fc.className="fm";fc.style.width=M.form.width+"px";fc.style.height=M.form.height+"px";fc.style.backgroundColor=M.form.backcolor||"#f0f0f0";
+ M.ctrls.forEach(c=>{const el=mk(c);el.classList.remove("sel");el.querySelectorAll(".h").forEach(h=>h.remove());el.style.left=c.left+"px";el.style.top=c.top+"px";el.style.width=c.width+"px";el.style.height=c.height+"px";fc.append(el)});
+ w.append(fc);
+ if(M.form.width>640){const sc=640/M.form.width;w.style.transform=`scale(${sc})`;w.style.transformOrigin="top center";w.style.marginBottom=((M.form.height+28)*(sc-1))+"px"}
+ $("#sheet").innerHTML=`<h2>واجب الحاسوب - تصميم برنامج بلغة Visual Basic</h2><div class=meta><span>اسم الطالب: ${g("sn")}</span><span>الصف: ${g("sc")}</span><span>التاريخ: ${new Date().toLocaleDateString("ar")}</span></div><h3>1) تصميم الفورم</h3><div id=pf></div>`
+  +(cb("ip")?`<h3>2) خصائص الأدوات</h3><table><thead><tr><th>Name</th><th>Type</th><th>Caption / Text</th><th>Left</th><th>Top</th><th>Width</th><th>Height</th></tr></thead><tbody>${M.ctrls.map(c=>`<tr><td>${esc(c.name)}</td><td>${TN[c.type]}</td><td dir=auto>${esc(c.caption??c.text??c.picName??"")}</td><td>${c.left}</td><td>${c.top}</td><td>${c.width}</td><td>${c.height}</td></tr>`).join("")||"<tr><td colspan=7>-</td></tr>"}</tbody></table>`:"")
+  +(cb("ic")?`<h3>3) الكود البرمجي</h3><pre>${esc(M.code)||"(لا يوجد كود)"}</pre>`:"");
+ $("#pf").append(w);setTimeout(()=>{try{print()}catch(e){dlg("Print","<div dir=rtl>تعذرت الطباعة داخل هذه النافذة.</div>",["OK"])}},180)}
 
-  const r = await dlg(
-    "طباعة الفورم - Print Form",
-    `<div dir="rtl" style="line-height:2.1">اسم الطالب: <input id="sn" dir="auto"><br>الصف / الشعبة: <input id="sc" dir="auto"><br><label><input type="checkbox" id="ic" checked> طباعة الكود البرمجي</label><br><label><input type="checkbox" id="ip" checked> طباعة جدول خصائص الأدوات</label></div>`,
-    ["🖨 طباعة", "إلغاء"]
-  );
-  if (r.i) return;
-
-  const g = id => esc(r.o.querySelector("#" + id).value) || "..........";
-  const cb = id => r.o.querySelector("#" + id).checked;
-
-  const w = document.createElement("div");
-  w.className = "wt";
-  w.innerHTML = `<div class="tbar">${esc(M.form.caption)}</div>`;
-
-  const fc = document.createElement("div");
-  fc.className = "fm";
-  fc.style.width = M.form.width + "px";
-  fc.style.height = M.form.height + "px";
-  fc.style.backgroundColor = M.form.backcolor || "#f0f0f0";
-
-  M.ctrls.forEach(c => {
-    const el = mk(c);
-    el.classList.remove("sel");
-    el.querySelectorAll(".h").forEach(h => h.remove());
-    el.style.left = c.left + "px";
-    el.style.top = c.top + "px";
-    el.style.width = c.width + "px";
-    el.style.height = c.height + "px";
-    fc.append(el);
-  });
-
-  w.append(fc);
-
-  const maxW = 640;
-  if (M.form.width > maxW) {
-    const scale = maxW / M.form.width;
-    w.style.transform = `scale(${scale})`;
-    w.style.transformOrigin = "top center";
-    w.style.marginBottom = ((M.form.height + 28) * (scale - 1)) + "px";
-  }
-
-  $("#sheet").innerHTML =
-    `<h2>واجب الحاسوب - تصميم برنامج بلغة Visual Basic</h2>` +
-    `<div class="meta"><span>اسم الطالب: ${g("sn")}</span><span>الصف: ${g("sc")}</span><span>التاريخ: ${new Date().toLocaleDateString("ar")}</span></div>` +
-    `<h3>1) تصميم الفورم</h3><div id="pf"></div>` +
-    (cb("ip")
-      ? `<h3>2) خصائص الأدوات</h3><table><thead><tr><th>Name</th><th>Type</th><th>Caption / Text</th><th>Left</th><th>Top</th><th>Width</th><th>Height</th></tr></thead><tbody>` +
-        (M.ctrls.map(c =>
-          `<tr><td>${esc(c.name)}</td><td>${TN[c.type]}</td><td dir="auto">${esc(c.caption ?? c.text ?? c.picName ?? "")}</td><td>${c.left}</td><td>${c.top}</td><td>${c.width}</td><td>${c.height}</td></tr>`
-        ).join("") || `<tr><td colspan="7">-</td></tr>`) +
-        `</tbody></table>`
-      : "") +
-    (cb("ic")
-      ? `<h3>3) الكود البرمجي</h3><pre>${esc(M.code) || "(لا يوجد كود)"}</pre>`
-      : "");
-
-  $("#pf").append(w);
-
-  setTimeout(() => {
-    try {
-      print();
-    } catch (e) {
-      dlg("Print", "<div dir=\"rtl\">تعذرت الطباعة داخل هذه النافذة. افتح الصفحة في تبويب جديد ثم أعد المحاولة.</div>", ["OK"]);
-    }
-  }, 180);
-}
-/* ---------- example, menus, toolbar ---------- */
 function ex1(){newP();Object.assign(M.form,{caption:"Add Two Numbers",width:400,height:240});const A=(t,l,tp,o)=>add(t,l,tp,0,0,o);
  A("label",24,24,{caption:"First number:"});A("text",160,24,{text:""});A("label",24,64,{caption:"Second number:"});A("text",160,64,{text:""});A("button",160,112,{caption:"Add"});A("label",24,160,{caption:"Result:"});A("label",160,160,{caption:"",fontsize:18});
- sel="form";$("#code").value=M.code=`Private Sub Command1_Click()\n    Dim a As Double, b As Double\n    a = Val(Text1.Text)\n    b = Val(Text2.Text)\n    Label4.Caption = a + b\n    If a + b > 100 Then\n        MsgBox "Big result! " & (a + b), vbInformation\n    End If\nEnd Sub\n`;fmt();draw();props()}
-const about=()=>dlg("About",`<div class=ic>ℹ</div><div dir=rtl>محاكي بسيط لبيئة Visual Basic للتدريس.\n1) اسحب أداة من Toolbox إلى الفورم (أو اختر الأداة وارسمها).\n2) انقر مرتين على الأداة لكتابة الكود.\n3) اضغط Start (F5) للتشغيل.\n4) اطبع عمل الطالب بزر Print Form.</div>`,["OK"]);
+ sel="form";$("#code").value=M.code=`Private Sub Command1_Click()\n    Dim a As Double, b As Double\n    a = Val(Text1.Text)\n    b = Val(Text2.Text)\n    Label4.Caption = a + b\nEnd Sub\n`;fmt();draw();props()}
+const about=()=>dlg("About",`<div class=ic>ℹ</div><div dir=rtl>محاكي بسيط لبيئة Visual Basic للتدريس.</div>`,["OK"]);
 
 function getMenus(){
   return {
     File:[["New Project",newP],["Load Example: Add two numbers",ex1],["-"],["Print Form...   Ctrl+P",printF]],
-    Edit:[["Delete   Del",del],["Select Form",()=>select("form")]],
-    View:[
-      ["Code   F7",()=>showCode()],
-      ["Object",()=>showView("obj")],
-      ["-"],
-      [`${winState.explorer?"✓":"☐"} Project Explorer`,()=>toggleWin("explorer")],
-      [`${winState.props?"✓":"☐"} Properties`,()=>toggleWin("props")],
-      [`${winState.layout?"✓":"☐"} Form Layout`,()=>toggleWin("layout")]
-    ],
+    Edit:[["Cut   Ctrl+X",cutCtrl],["Copy   Ctrl+C",copyCtrl],["Paste   Ctrl+V",pasteCtrl],["Delete   Del",del],["Select Form",()=>select("form")]],
+    View:[["Code   F7",()=>showCode()],["Object",()=>showView("obj")],["-"],[`${winState.explorer?"✓":"☐"} Project Explorer`,()=>toggleWin("explorer")],[`${winState.props?"✓":"☐"} Properties`,()=>toggleWin("props")],[`${winState.layout?"✓":"☐"} Form Layout`,()=>toggleWin("layout")]],
     Run:[["Start   F5",run],["End",stop]],
     Help:[["About",about]]
   };
 }
-function goBackDashboard() {
-  if (window.history.length > 1) {
-    window.history.back();
-  } else {
-
-    window.location.href = "../../../../../althanaoya/fizic/mikanika-dashbord.html";
-  }
-}
-
-function renderMenus(){
-  const MENUS=getMenus();
-  $("#menu").innerHTML=Object.entries(MENUS).map(([k,v])=>`<span class=mi>${k}<div class=dd>${v.map((x,i)=>x[1]?`<div data-i=${i}>${x[0]}</div>`:"<hr>").join("")}</div></span>`).join("");
-}
-
+function renderMenus(){const MENUS=getMenus();$("#menu").innerHTML=Object.entries(MENUS).map(([k,v])=>`<span class=mi>${k}<div class=dd>${v.map((x,i)=>x[1]?`<div data-i=${i}>${x[0]}</div>`:"<hr>").join("")}</div></span>`).join("")}
 renderMenus();
 document.addEventListener("click",e=>{const mi=e.target.closest(".mi"),it=e.target.closest(".dd div"),was=mi&&mi.classList.contains("o");document.querySelectorAll(".mi.o").forEach(x=>x.classList.remove("o"));
  if(it){const MENUS=getMenus();MENUS[mi.firstChild.textContent][+it.dataset.i][1]()}else if(mi&&!was)mi.classList.add("o")});
-const TB=[["📄","New",newP],0,["▶ Start","Start (F5)",run],["■ End","End",stop],0,["{ } Code","View Code (F7)",()=>showCode()],["▣ Object","View Object",()=>showView("obj")],0,["🖨 Print Form / طباعة الفورم","Print student work",printF]];
-$("#tb").innerHTML=TB.map((b,i)=>b?`<button class=tbtn data-i=${i} title="${b[1]}">${b[0]}</button>`:"<i class=sep></i>").join("");
+
+const TB=[
+  ["📄","New",newP],0,
+  ["▶ Start","Start (F5)",run],["■ End","End",stop],0,
+  ["✂ Cut","Cut (Ctrl+X)",cutCtrl],["📋 Copy","Copy (Ctrl+C)",copyCtrl],["📌 Paste","Paste (Ctrl+V)",pasteCtrl],0,
+  ["🧰 Toolbox","Toggle Toolbox",()=>{const b=$("#winToolbox");if(b)b.style.display=b.style.display=="none"?"flex":"none"}],
+  ["{ } Code","View Code (F7)",()=>showCode()],["▣ Object","View Object",()=>showView("obj")],0,
+  ["🖨 Print Form / طباعة الفورم","Print student work",printF]
+];
+$("#tb").innerHTML=TB.map((b,i)=>b?`<button type=button class=tbtn data-i=${i} title="${b[1]}">${b[0]}</button>`:"<i class=sep></i>").join("");
 $("#tb").onclick=e=>{const b=e.target.closest("button");b&&TB[b.dataset.i][2]()};
 $("#tx").innerHTML=TOOLS.map(t=>`<div class=tl data-t="${t[0]}" title="${t[2]}" draggable=${!!t[0]}>${t[1]}</div>`).join("");
 $("#tx").ondragstart=e=>{const tl=e.target.closest(".tl");if(tl&&tl.dataset.t){e.dataTransfer.setData("text",tl.dataset.t);setTool(tl.dataset.t)}};
@@ -699,13 +483,14 @@ $("#tx").onclick=e=>{const tl=e.target.closest(".tl");if(tl)setTool(tl.dataset.t
 
 document.addEventListener("keydown",e=>{
   if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+  if(e.ctrlKey){const k=e.key.toLowerCase();if(k=="x"){e.preventDefault();cutCtrl();return}if(k=="c"){e.preventDefault();copyCtrl();return}if(k=="v"){e.preventDefault();pasteCtrl();return}if(k=="p"){e.preventDefault();printF();return}}
   if(e.key=="Delete")del();
   if(e.key=="F5"){e.preventDefault();run()}
   if(e.key=="F7"){e.preventDefault();showCode()}
-  if(e.ctrlKey&&e.key.toLowerCase()=="p"){e.preventDefault();printF()}
 });
 
 applyMobilePanels();
 newP();
 </script>
-</body></html>
+</body>
+</html>

@@ -1,0 +1,483 @@
+/* خطوط عربية واضحة ومريحة للقراءة في العرض والـ PDF */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@500;700;800&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-heading: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-body: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #e2e8f0;
+  margin: 0;
+  padding: 20px;
+  color: #0f172a;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.85;
+}
+
+/* شريط التحكم العلوي (يختفي عند الطباعة) */
+.control-bar {
+  max-width: 210mm;
+  margin: 0 auto 16px auto;
+  background-color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lesson-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  font-family: var(--font-heading);
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.btn-pdf {
+  font-family: var(--font-heading);
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  padding: 9px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-pdf:hover {
+  background-color: #1e40af;
+}
+
+/* صفحة A4 */
+.page-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 22px auto;
+  background-color: #ffffff;
+  padding: 14mm 15mm;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+}
+
+/* صفحة الغلاف والصفحات التمهيدية في الـ PDF */
+.cover-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  border: 2px solid #cbd5e1;
+}
+
+.cover-badge {
+  display: inline-block;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.cover-main-title {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 10px 0 14px 0;
+  line-height: 1.5;
+}
+
+.cover-subject {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 28px;
+}
+
+.cover-meta-box {
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-right: 6px solid #1d4ed8;
+  border-radius: 10px;
+  padding: 18px 22px;
+  text-align: right;
+  max-width: 150mm;
+  margin: 0 auto 28px auto;
+}
+
+.cover-meta-row {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.cover-meta-row:last-child {
+  margin-bottom: 0;
+}
+
+/* صفحة فاصل الباب الأول */
+.unit-divider-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.unit-box {
+  width: 100%;
+  padding: 36px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-bottom: 6px solid #f59e0b;
+}
+
+.unit-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 10px;
+}
+
+.unit-title {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.doc-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  text-align: center;
+  border-bottom: 4px solid #f59e0b;
+}
+
+.doc-header.lesson-two-header {
+  background: linear-gradient(135deg, #064e3b 0%, #0284c7 100%);
+}
+
+.doc-header.custom-lesson-header {
+  background: linear-gradient(135deg, #312e81 0%, #7c3aed 100%);
+}
+
+.doc-header h1 {
+  font-family: var(--font-heading);
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.doc-header p {
+  font-family: var(--font-body);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #f1f5f9;
+}
+
+h2.section-title {
+  font-family: var(--font-heading);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #eff6ff;
+  color: #0f172a;
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 9px 14px;
+  border-right: 6px solid #1d4ed8;
+  border-radius: 6px;
+  margin: 20px 0 12px 0;
+}
+
+.sec-badge {
+  font-family: var(--font-heading);
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+h3.force-title {
+  font-family: var(--font-heading);
+  margin: 0 0 8px 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.force-symbol {
+  background-color: #dbeafe;
+  color: #0f172a;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.force-symbol.needs-resolve {
+  background-color: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+}
+
+.concept-box,
+.highlight-rule,
+ul,
+li,
+p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.85;
+  color: #1e293b;
+}
+
+.concept-box {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.highlight-rule {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-right: 5px solid #dc2626;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+
+ul {
+  margin: 8px 0 14px 0;
+  padding-right: 22px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+p {
+  margin: 6px 0 10px 0;
+}
+
+/* عزل المعادلات والرموز الرياضية LTR */
+.math-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-math);
+  font-weight: 700;
+  background-color: #f1f5f9;
+  padding: 1px 7px;
+  border-radius: 5px;
+  color: #0f172a;
+}
+
+.equation-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+  font-family: var(--font-math);
+  font-size: 18px;
+  font-weight: 700;
+  background-color: #f8fafc;
+  border: 1.5px dashed #64748b;
+  padding: 8px 12px;
+  margin: 10px 0 14px 0;
+  border-radius: 8px;
+}
+
+.force-card {
+  border: 1px solid #cbd5e1;
+  border-right: 5px solid #0284c7;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background-color: #ffffff;
+}
+
+.force-card.alert-card {
+  border-right-color: #d97706;
+}
+
+.force-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.force-diagram {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px;
+  text-align: center;
+}
+
+.example-box {
+  margin-top: 10px;
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-right: 4px solid #d97706;
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: #1e293b;
+}
+
+.example-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.doc-footer {
+  font-family: var(--font-heading);
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1.5px solid #cbd5e1;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm 13mm;
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+    padding: 0;
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: #0f172a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .control-bar {
+    display: none !important;
+  }
+
+  .page-a4 {
+    width: 100%;
+    min-height: auto;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 3mm 4mm;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page-a4:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* صفحتا الغلاف والباب: ارتفاع ثابت ليبقى التنسيق في وسط الصفحة */
+  .cover-page,
+  .unit-divider-page {
+    height: 262mm;
+    min-height: 262mm;
+    overflow: hidden;
+  }
+
+  .doc-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  h2.section-title {
+    font-size: 17.5px;
+    font-weight: 700;
+  }
+
+  h3.force-title {
+    font-size: 16.5px;
+    font-weight: 700;
+  }
+
+  .concept-box,
+  .highlight-rule,
+  ul,
+  li,
+  p,
+  .example-box {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .force-card,
+  .concept-box,
+  .equation-block,
+  .doc-header,
+  .highlight-rule,
+  .cover-page,
+  .unit-divider-page {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

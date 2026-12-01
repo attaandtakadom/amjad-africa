@@ -203,8 +203,8 @@ const  questionsMatrix = [
     pdfFinalAnswer: "الإجابة الصحيحة: أ) T₂ = 48 N ، وكتلة المصباح m = 6 kg ✅"
 },
 {
-  "title": "س 49:دفعت 2008 مقدار الشد في الخيط الأفقي",
-  "text": "كرة وزنها 200 N مثبتة على سطح مائل خشن بواسطة خيط أفقي AB، فإذا كانت قوة الاحتكاك مساوية لمقدار الشد في الخيط، فإن مقدار الشد يساوي:\n\nأ) 53.6 N\nب) 170 N\nج) 85 N\nد) 115.5 N",
+  "title": "س 49: دفعة 2008 مقدار الشد في الخيط الأفقي",
+  "text": "كرة وزنها 200 N مثبتة على سطح مائل خشن يميل بزاوية 30° على الأفقي بواسطة خيط أفقي AB، فإذا كانت قوة الاحتكاك مساوية لمقدار الشد في الخيط، فإن مقدار الشد يساوي:\n\nأ) 53.6 N\nب) 170 N\nج) 85 N\nد) 115.5 N",
   "options": [
     { "text": "أ) 53.6 N", "isCorrect": true },
     { "text": "ب) 170 N", "isCorrect": false },
@@ -212,23 +212,32 @@ const  questionsMatrix = [
     { "text": "د) 115.5 N", "isCorrect": false }
   ],
   "correctAnswerIndex": 0,
-  "svgCode": "<div style=\"text-aligntext-align: center; margin: 10px 0;\"><svg viewBox=\"0 0 450 260\" width=\"100%\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;\"><line x1=\"80\" y1=\"220\" x2=\"280\" y2=\"220\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" /><line x1=\"80\" y1=\"220\" x2=\"340\" y2=\"70\" stroke=\"#0f172a\" stroke-width=\"2.5\" /><path d=\"M 120 220 A 40 40 0 0 0 113 200\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.2\" /><text x=\"128\" y=\"212\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#0f172a\" font-weight=\"bold\">30°</text><circle cx=\"246\" cy=\"102\" r=\"20\" fill=\"#f8fafc\" stroke=\"#0f172a\" stroke-width=\"2\" /><circle cx=\"246\" cy=\"102\" r=\"2.5\" fill=\"#0f172a\" /><line x1=\"246\" y1=\"82\" x2=\"320\" y2=\"81.5\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\" /><circle cx=\"246\" cy=\"82\" r=\"3\" fill=\"#0f172a\" /><circle cx=\"320\" cy=\"81.5\" r=\"3\" fill=\"#0f172a\" /><text x=\"241\" y=\"74\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\" font-weight=\"bold\">A</text><text x=\"326\" y=\"78\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\" font-weight=\"bold\">B</text><g><line x1=\"246\" y1=\"102\" x2=\"298\" y2=\"72\" stroke=\"#0284c7\" stroke-width=\"2\" /><polygon points=\"298,72 288,74 293,82\" fill=\"#0284c7\" /><text x=\"301\" y=\"67\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0284c7\" font-weight=\"bold\">T cos 30°</text></g><g><line x1=\"246\" y1=\"102\" x2=\"286\" y2=\"79\" stroke=\"#dc2626\" stroke-width=\"2\" /><polygon points=\"286,79 276,81 281,89\" fill=\"#dc2626\" /><text x=\"291\" y=\"92\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#dc2626\" font-weight=\"bold\">f</text></g><g><line x1=\"246\" y1=\"102\" x2=\"176.7\" y2=\"142\" stroke=\"#ea580c\" stroke-width=\"2\" /><polygon points=\"176.7,142 186.7,140 181.7,132\" fill=\"#ea580c\" /><text x=\"105\" y=\"157\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#ea580c\" font-weight=\"bold\">W sin 30°</text></g></svg></div>",
+  "svgCode": `<div style="text-align: center; margin: 10px 0;"><svg viewBox="0 0 500 285" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; direction: ltr;"><defs><marker id="arr-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker><marker id="arr-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/></marker></defs><line x1="60" y1="240" x2="340" y2="240" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/><line x1="60" y1="240" x2="406" y2="40" stroke="#0f172a" stroke-width="2.8"/><path d="M 110 240 A 50 50 0 0 0 103 215" fill="none" stroke="#0f172a" stroke-width="1.6"/><text x="122" y="232" font-family="sans-serif" font-size="13" fill="#0f172a" font-weight="bold">30°</text><circle cx="240" cy="113" r="20" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><circle cx="240" cy="113" r="2.5" fill="#0f172a"/><line x1="240" y1="93" x2="375" y2="93" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-sky)"/><circle cx="240" cy="93" r="3" fill="#0f172a"/><circle cx="375" cy="93" r="3" fill="#0f172a"/><text x="230" y="84" font-family="sans-serif" font-size="13" fill="#0f172a" font-weight="bold">A</text><text x="385" y="97" font-family="sans-serif" font-size="13" fill="#0284c7" font-weight="bold">B (T)</text><line x1="240" y1="93" x2="335" y2="38" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/><path d="M 285 93 A 45 45 0 0 0 279 70.5" fill="none" stroke="#0284c7" stroke-width="1.8"/><text x="294" y="86" font-family="sans-serif" font-size="13" fill="#0284c7" font-weight="bold">30°</text><text x="165" y="42" font-family="sans-serif" font-size="12" fill="#475569" font-weight="bold">تساوي 30° بالتناظر</text><line x1="240" y1="113" x2="318" y2="68" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arr-sky)"/><text x="355" y="62" font-family="sans-serif" font-size="12" fill="#0284c7" font-weight="bold">T cos 30°</text><line x1="250" y1="130" x2="305" y2="98" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)"/><text x="315" y="114" font-family="sans-serif" font-size="12" fill="#dc2626" font-weight="bold">f</text><line x1="240" y1="113" x2="162" y2="158" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arr-org)"/><text x="115" y="152" font-family="sans-serif" font-size="12" fill="#ea580c" font-weight="bold">W sin 30°</text></svg></div>`,
   "steps": [
     {
-      "title": "خطوة 1: تحليل القوى المؤثرة موازياً للمستوى",
-      "question": "ما هي معادلة الاتزان الصحيحة للقوى الموازية للمستوى المائل لأعلى ولأسفل؟",
+      "title": "خطوة 1: تحديد زاوية ميل الخيط AB على السطح المائل",
+      "question": "لماذا تساوي الزاوية المحصورة بين الخيط الأفقي AB والسطح المائل 30°؟",
       "options": [
-        { "text": "f + T * cos 30° = W * sin 30°", "isCorrect": true },
-        { "text": "T = W * sin 30°", "isCorrect": false }
+        { "text": "بالتناظر؛ لأن الخيط AB أفقي يوازي قاعدة السطح الأفقية ويقطعهما السطح المائل", "isCorrect": true },
+        { "text": "لأنها زاوية قائمة 90°", "isCorrect": false }
       ],
-      "feedback": "✅ ممتاز! بما أن الكرة تميل للانزلاق لأسفل بفعل مركبة الوزن، فإن قوة الاحتكاك f تؤثر لأعلى السطح مساندة لمركبة الشد الأفقية المحللة."
+      "feedback": "✅ أحسنت! الخيط AB أفقي يوازي الخط الأفقي بالأسفل، والسطح المائل قاطع لهما؛ لذا فالزاوية العلوية تساوي 30° بالتناظر، وتكون مركبة الشد الموازية للسطح هي T cos 30°."
     },
     {
-      "title": "خطوة 2: حساب قيمة الشد بالتعويض المباشر",
+      "title": "خطوة 2: تحليل القوى المؤثرة موازياً للمستوى",
+      "question": "ما هي معادلة الاتزان الصحيحة للقوى الموازية للمستوى المائل لأعلى ولأسفل؟",
+      "options": [
+        { "text": "f + T × cos 30° = W × sin 30°", "isCorrect": true },
+        { "text": "T = W × sin 30°", "isCorrect": false }
+      ],
+      "feedback": "✅ ممتاز! بما أن الكرة تميل للانزلاق لأسفل بفعل مركبة الوزن W sin 30°، فإن قوة الاحتكاك f تؤثر لأعلى السطح مساندة لمركبة الشد T cos 30°."
+    },
+    {
+      "title": "خطوة 3: حساب قيمة الشد بالتعويض المباشر",
       "question": "بالتعويض عن f = T و W = 200 N، احسب القيمة الدقيقة لقوة الشد T:",
       "options": [
-        { "text": "T = 100 / 1.866 = 53.6 N", "isCorrect": true },
-        { "text": "T = 100 / 0.866 = 115.5 N", "isCorrect": false }
+        { "text": "T = 100 ÷ 1.866 = 53.6 N", "isCorrect": true },
+        { "text": "T = 100 ÷ 0.866 = 115.5 N", "isCorrect": false }
       ],
       "feedback": "✅ رائع جداً! هذا هو الحل الفيزيائي الصحيح والدقيق للمسألة."
     }
@@ -240,26 +249,30 @@ const  questionsMatrix = [
     "ج) 85 N",
     "د) 115.5 N",
     "--------------------------------------------------",
-    "خطوات الحل الرياضي الصحيح:",
-    "📌 دراسة اتزان الكرة موازياً للمستوى المائل:",
-    "1. مركبة الوزن لأسفل السطح = W * sin 30° = 200 * 0.5 = 100 N",
-    "2. مركبة الشد الأفقي لأعلى السطح = T * cos 30° = 0.866 * T",
+    "📌 أولاً: تحديد الزاوية بين الخيط الأفقي AB والسطح المائل:",
+    "• الخيط AB أفقي تماماً، وقاعدة السطح المائل أفقية تماماً (خطان متوازيان).",
+    "• السطح المائل قاطع لهما، فتتكون زاويتان متساويتان بالتناظر.",
+    "• إذن الزاوية بين الخيط AB والسطح المائل تساوي 30° بالتناظر.",
+    "• وعليه تُحلَّل قوة الشد T موازياً للسطح المائل إلى: T × cos 30°.",
+    "",
+    "📌 ثانياً: دراسة اتزان الكرة موازياً للمستوى المائل:",
+    "1. مركبة الوزن لأسفل السطح = W × sin 30° = 200 × 0.5 = 100 N",
+    "2. مركبة الشد الأفقي لأعلى السطح = T × cos 30° = 0.866 × T",
     "3. قوة الاحتكاك f تؤثر لأعلى السطح لمقاومة الانزلاق.",
     "",
     "معادلة الاتزان:",
-    "f + T * cos 30° = W * sin 30°",
+    "f + T × cos 30° = W × sin 30°",
     "",
     "وبما أن f = T حسب المعطيات:",
-    "T + 0.866 * T = 100",
-    "1.866 * T = 100",
+    "T + 0.866 × T = 100",
+    "1.866 × T = 100",
     "",
     "إيجاد قيمة الشد الدقيقة:",
-    "T = 100 / 1.866 = 53.6 N"
+    "T = 100 ÷ 1.866 = 53.6 N"
   ],
   "pdfFinalAnswer": "الخيار أ: 53.6 N هو الإجابة الصحيحة علمياً ✅",
   "difficulty": "صعب"
-},
-{
+},{
     "title": "السؤال 28 –دفعت 2008- الزاوية التي تجعل المركبتين متساويتين (معدل)",
     "text": "الزاوية التي تميل بها القوة (F) مع الأفقي وتجعل مركبتها الرأسية تساوي مركبتها الأفقية هي:",
     "options": [
