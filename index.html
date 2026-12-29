@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>منصة تعليم    - الصفحة الرئيسية</title>
+    <title>منصة تعليم - الصفحة الرئيسية</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -49,7 +50,7 @@
             width: 100%;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
             border-bottom: 1px solid rgba(67, 97, 238, 0.1);
         }
 
@@ -227,14 +228,21 @@
             padding: 25px;
             margin: 100px auto 50px;
             max-width: 800px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             border-left: 5px solid var(--primary);
             animation: fadeIn 0.5s ease-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .user-info {
@@ -358,7 +366,7 @@
 
         .feature-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
             border-color: var(--primary);
         }
 
@@ -406,7 +414,7 @@
             right: 0;
             width: 100%;
             height: 100%;
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .stats-grid {
@@ -418,16 +426,16 @@
         .stat-card {
             text-align: center;
             padding: 25px 20px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 15px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             transition: transform 0.3s;
         }
 
         .stat-card:hover {
             transform: translateY(-5px);
-            background: rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.15);
         }
 
         .stat-number {
@@ -526,7 +534,7 @@
             background: white;
             padding: 50px 40px;
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
             max-width: 800px;
             margin: 0 auto;
             border: 1px solid rgba(67, 97, 238, 0.1);
@@ -602,7 +610,7 @@
         .copyright {
             text-align: center;
             padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             color: #aaa;
             font-size: 0.9rem;
         }
@@ -649,7 +657,7 @@
                 background: white;
                 flex-direction: column;
                 padding: 20px;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
                 z-index: 999;
             }
 
@@ -659,8 +667,15 @@
             }
 
             @keyframes slideDown {
-                from { opacity: 0; transform: translateY(-10px); }
-                to { opacity: 1; transform: translateY(0); }
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
             }
 
             .nav-links a {
@@ -682,7 +697,10 @@
                 font-size: 11px;
             }
 
-            .features, .user-types, .stats, .cta {
+            .features,
+            .user-types,
+            .stats,
+            .cta {
                 padding: 60px 0;
             }
 
@@ -690,12 +708,15 @@
                 font-size: 1.6rem;
             }
 
-            .features-grid, .types-grid, .stats-grid {
+            .features-grid,
+            .types-grid,
+            .stats-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
 
-            .feature-card, .type-card {
+            .feature-card,
+            .type-card {
                 padding: 25px 20px;
             }
 
@@ -781,8 +802,15 @@
 
         /* تأثيرات الرسوم المتحركة */
         @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
         }
 
         .floating {
@@ -808,10 +836,25 @@
             gap: 6px;
         }
 
-        .badge-admin { background: #667eea; color: white; }
-        .badge-teacher { background: #ed8936; color: white; }
-        .badge-parent { background: #48bb78; color: white; }
-        .badge-student { background: #9f7aea; color: white; }
+        .badge-admin {
+            background: #667eea;
+            color: white;
+        }
+
+        .badge-teacher {
+            background: #ed8936;
+            color: white;
+        }
+
+        .badge-parent {
+            background: #48bb78;
+            color: white;
+        }
+
+        .badge-student {
+            background: #9f7aea;
+            color: white;
+        }
 
         /* رسائل التنبيه */
         .alert {
@@ -855,16 +898,22 @@
                 opacity: 0.05;
             }
 
-            .feature-card, .type-card, .cta-box, .user-panel {
+            .feature-card,
+            .type-card,
+            .cta-box,
+            .user-panel {
                 background: #2d2d2d;
                 color: #f8f9fa;
             }
 
-            .feature-card p, .type-card p, .cta-box p {
+            .feature-card p,
+            .type-card p,
+            .cta-box p {
                 color: #ccc;
             }
 
-            .nav-links a, .footer-links a {
+            .nav-links a,
+            .footer-links a {
                 color: #f8f9fa;
             }
 
@@ -874,6 +923,7 @@
         }
     </style>
 </head>
+
 <body>
     <!-- شريط التنقل -->
     <nav class="navbar">
@@ -882,10 +932,10 @@
                 <a href="index.html" class="logo">
                     <div class="logo-icon floating">
                         <i class="fas fa-graduation-cap"></i>
-                        
+
                     </div>
                     <div class="logo-text">
-                        <h1>منصة تعليم طلبة  </h1>
+                        <h1>منصة تعليم طلبة </h1>
                         <p>التعليم والتأهيل والتتبع</p>
                     </div>
                 </a>
@@ -899,7 +949,7 @@
                     <a href="#stats">الإحصائيات</a>
                     <a href="#users">أنظمة الدخول</a>
                     <a href="#about">من نحن</a>
-                    
+
                     <!-- أزرار التسجيل/الدخول الديناميكية -->
                     <div id="authButtons">
                         <a href="login.html" class="btn btn-secondary">
@@ -920,21 +970,21 @@
     <!-- قسم البطل -->
     <section class="hero">
         <div class="container">
-            <h1>منصة متكاملة للتعليم والتأهيل   </h1>
+            <h1>منصة متكاملة للتعليم والتأهيل </h1>
             <p>
-                نظام ذكي يربط بين المديرين، المعلمين، أولياء الأمور والطلاب لتقديم 
-                أفضل تجربة تعليمية وتأهيلية  مع متابعة دقيقة للتقدم اليومي.
+                نظام ذكي يربط بين المديرين، المعلمين، أولياء الأمور والطلاب لتقديم
+                أفضل تجربة تعليمية وتأهيلية مع متابعة دقيقة للتقدم اليومي.
             </p>
             <div class="hero-buttons">
                 <a href="teacher_dashbord/index.html" class="btn btn-primary" id="loginHeroBtn">
                     <i class="fas fa-sign-in-alt"></i> المرحلة الابتدائية تسجيل الدخول للمستخدمين الحاليين
                 </a>
                 <a href="althanaoya/than-dachboard.html" class="btn btn-primary" id="loginHeroBtn">
-                    <i class="fas fa-sign-in-alt"></i>   الثانوية العامة 
+                    <i class="fas fa-sign-in-alt"></i> الثانوية العامة
                 </a>
 
                 <a href="al-third-preparatory/it/it-third-dashboard.html" class="btn btn-primary" id="loginHeroBtn">
-                    <i class="fas fa-sign-in-alt"></i>    الصف التاسع 
+                    <i class="fas fa-sign-in-alt"></i> الصف التاسع
                 </a>
             </div>
         </div>
@@ -1060,7 +1110,7 @@
             </div>
         </div>
     </section>
-<!--
+    <!--
      قسم الحث على التسجيل -
     <section class="cta">
         <div class="container">
@@ -1086,7 +1136,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>منصة تعليم  </h3>
+                    <h3>منصة تعليم </h3>
                     <p style="color: #ccc; line-height: 1.6; margin-top: 10px;">
                         منصة متكاملة للتعليم والتأهيل نقدم حلولاً تقنية متطورة لدعم العملية التعليمية والتربوية.
                     </p>
@@ -1104,7 +1154,8 @@
                     <h3>أنظمة الدخول</h3>
                     <ul class="footer-links">
                         <li><a href="login.html?type=admin"><i class="fas fa-user-shield"></i> دخول المدير</a></li>
-                        <li><a href="login.html?type=teacher"><i class="fas fa-chalkboard-teacher"></i> دخول المعلم</a></li>
+                        <li><a href="login.html?type=teacher"><i class="fas fa-chalkboard-teacher"></i> دخول المعلم</a>
+                        </li>
                         <li><a href="login.html?type=parent"><i class="fas fa-user-friends"></i> دخول ولي الأمر</a></li>
                         <li><a href="login.html?type=student"><i class="fas fa-user-graduate"></i> دخول الطالب</a></li>
                     </ul>
@@ -1113,122 +1164,123 @@
                     <h3>اتصل بنا</h3>
                     <ul class="footer-links">
                         <li><a href="tel:0921234567"><i class="fas fa-phone"></i> 0910722206</a></li>
-                        <li><a href="mailto:info@autism-platform.edu"><i class="fas fa-envelope"></i> info@autism-platform.edu</a></li>
+                        <li><a href="mailto:info@autism-platform.edu"><i class="fas fa-envelope"></i>
+                                info@autism-platform.edu</a></li>
                         <li><a href="#"><i class="fas fa-map-marker-alt"></i> البيضاء - ليبيا</a></li>
                     </ul>
                 </div>
             </div>
             <div class="copyright">
-                <p>© <span id="currentYear">2024</span> منصة تعليم  . جميع الحقوق محفوظة.</p>
-                <p style="margin-top: 5px;" >  تم التطوير مؤسسة امجاد افريقيا  </p>
+                <p>© <span id="currentYear">2024</span> منصة تعليم . جميع الحقوق محفوظة.</p>
+                <p style="margin-top: 5px;"> تم التطوير مؤسسة امجاد افريقيا </p>
             </div>
         </div>
     </footer>
 
-<!--
+    <!--
 <script src="js/simple-auth.js"></script>-->
-<script>
+    <script>
 
-//end lock
-
-
+        //end lock
 
 
 
 
-    // كود مبسط يعمل مباشرة
-    document.addEventListener('DOMContentLoaded', function() {
-        console.log('🚀 بدء تشغيل المنصة...');
-        
-        // 1. إخفاء رسائل الخطأ الحمراء
-        hideErrorMessages();
-        
-        // 2. تهيئة النظام
-        initializeSimpleSystem();
-        
-        // 3. تحديث الإحصائيات
-        updateStatistics();
-        
-        // 4. التحقق من المستخدم المسجل
-        checkUserStatus();
-        
-        // 5. تهيئة القائمة المتنقلة
-        initMobileMenu();
-    });
-    
-    function hideErrorMessages() {
-        // إخفاء جميع رسائل الخطأ الحمراء
-        const errorElements = document.querySelectorAll('div');
-        errorElements.forEach(el => {
-            if (el.textContent.includes('حدث خطأ في تهيئة النظام')) {
-                el.style.display = 'none';
-            }
+
+
+        // كود مبسط يعمل مباشرة
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('🚀 بدء تشغيل المنصة...');
+
+            // 1. إخفاء رسائل الخطأ الحمراء
+            hideErrorMessages();
+
+            // 2. تهيئة النظام
+            initializeSimpleSystem();
+
+            // 3. تحديث الإحصائيات
+            updateStatistics();
+
+            // 4. التحقق من المستخدم المسجل
+            checkUserStatus();
+
+            // 5. تهيئة القائمة المتنقلة
+            initMobileMenu();
         });
-    }
-    
-//-==
-// ==============
 
-  function showWelcomeMessage() {
-        // يمكنك إضافة رسالة ترحيب
-        console.log('👋 مرحباً بك في منصة تعليم أطفال التوحد');
-    }
-    
-    function updateStatistics() {
-        // إحصائيات افتراضية
-        const stats = {
-            'totalUsers': 1500,
-            'totalStudents': 30, // عدد طلابك
-            'totalTeachers': 5,
-            'totalParents': 30
-        };
-        
-        // تأثير العد
-        Object.keys(stats).forEach(statId => {
-            const element = document.getElementById(statId);
-            if (element) {
-                animateCounter(element, stats[statId]);
-            }
-        });
-    }
-    
-    function animateCounter(element, finalValue) {
-        let currentValue = 0;
-        const timer = setInterval(() => {
-            currentValue += Math.ceil(finalValue / 50);
-            if (currentValue >= finalValue) {
-                currentValue = finalValue;
-                clearInterval(timer);
-            }
-            element.textContent = currentValue;
-        }, 30);
-    }
-    
-    function checkUserStatus() {
-        // التحقق من localStorage
-        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-        if (isLoggedIn) {
-            try {
-                const userData = localStorage.getItem('currentUser');
-                if (userData) {
-                    const user = JSON.parse(userData);
-                    showUserPanel(user);
+        function hideErrorMessages() {
+            // إخفاء جميع رسائل الخطأ الحمراء
+            const errorElements = document.querySelectorAll('div');
+            errorElements.forEach(el => {
+                if (el.textContent.includes('حدث خطأ في تهيئة النظام')) {
+                    el.style.display = 'none';
                 }
-            } catch (e) {
-                console.log('⚠️ خطأ في بيانات المستخدم');
+            });
+        }
+
+        //-==
+        // ==============
+
+        function showWelcomeMessage() {
+            // يمكنك إضافة رسالة ترحيب
+            console.log('👋 مرحباً بك في منصة تعليم أطفال التوحد');
+        }
+
+        function updateStatistics() {
+            // إحصائيات افتراضية
+            const stats = {
+                'totalUsers': 1500,
+                'totalStudents': 30, // عدد طلابك
+                'totalTeachers': 5,
+                'totalParents': 30
+            };
+
+            // تأثير العد
+            Object.keys(stats).forEach(statId => {
+                const element = document.getElementById(statId);
+                if (element) {
+                    animateCounter(element, stats[statId]);
+                }
+            });
+        }
+
+        function animateCounter(element, finalValue) {
+            let currentValue = 0;
+            const timer = setInterval(() => {
+                currentValue += Math.ceil(finalValue / 50);
+                if (currentValue >= finalValue) {
+                    currentValue = finalValue;
+                    clearInterval(timer);
+                }
+                element.textContent = currentValue;
+            }, 30);
+        }
+
+        function checkUserStatus() {
+            // التحقق من localStorage
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            if (isLoggedIn) {
+                try {
+                    const userData = localStorage.getItem('currentUser');
+                    if (userData) {
+                        const user = JSON.parse(userData);
+                        showUserPanel(user);
+                    }
+                } catch (e) {
+                    console.log('⚠️ خطأ في بيانات المستخدم');
+                }
             }
         }
-    }
-    
-    function showUserPanel(user) {
-        // ... (نفس كود العرض السابق)
-        console.log('عرض لوحة المستخدم لـ:', user.fullName);
-    }
-    
-    function initMobileMenu() {
-        // ... (نفس كود القائمة المتنقلة)
-    }
-</script>
+
+        function showUserPanel(user) {
+            // ... (نفس كود العرض السابق)
+            console.log('عرض لوحة المستخدم لـ:', user.fullName);
+        }
+
+        function initMobileMenu() {
+            // ... (نفس كود القائمة المتنقلة)
+        }
+    </script>
 
 
 
@@ -1244,5 +1296,6 @@
 
 
 
-    </body>
+</body>
+
 </html>
