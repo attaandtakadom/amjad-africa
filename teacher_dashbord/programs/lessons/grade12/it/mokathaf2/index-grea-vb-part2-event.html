@@ -608,8 +608,8 @@
             التالي <i class="fa-solid fa-arrow-left"></i>
         </button>
     </div>
-
-    <div class="print-section no-print">
+<!--
+        <div class="print-section no-print">
         <button class="print-btn" onclick="generatePDF()">
             <i class="fa-solid fa-file-pdf"></i> الجزء الاول-تحميل PDF
         </button>
@@ -627,6 +627,30 @@
         📱 تحميل نسخة القراءة على الهاتف
     </button>
 </div>
+
+-->
+
+<div class="pdf-buttons-container" style="display: flex; gap: 15px; justify-content: center; margin: 20px 0;">
+    <button onclick="openGoogleDrivePdf1()" style="padding: 12px 24px; background-color: #1e293b; color: white; border: none; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 11pt; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+        🖨️ تحميل نسخة الطباعة الورقية
+    </button>
+<!--
+    <button onclick="generateMobilePDF()" style="padding: 12px 24px; background-color: #2563eb; color: white; border: none; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 11pt; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+        📱 تحميل نسخة القراءة على الهاتف
+    </button>-->
+<button   onclick="openGoogleDrivePdf()"  style="padding: 12px 24px; background-color: #2563eb; color: white; border: none; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 11pt; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px;"> تنزيل  نسخة النقال PDF</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
 
 
 
@@ -670,6 +694,34 @@ function initExam() {
     console.log("✅ تم العثور على " + examQuestions.length + " سؤال");
     renderPage(0);
 }
+
+
+
+
+function openGoogleDrivePdf1() {
+    // رابط Google Drive الخاص بك محولاً لنمط المعاينة المباشرة (/preview)
+    const pdfUrl = "https://drive.google.com/file/d/11Jy2lTBT3Sqmh9TInmeL1Ydfig-hurLY/view?usp=sharing";
+    
+    // فتح الملف في نافذة/تبويب جديد
+    window.open(pdfUrl, '_blank');
+}
+
+
+
+// ===== دالة الطباعة العامة المحدثة والشاملة (Smart Print) =====
+function openGoogleDrivePdf() {
+    // رابط Google Drive الخاص بك محولاً لنمط المعاينة المباشرة (/preview)
+    const pdfUrl = "https://drive.google.com/file/d/11PwMh7VY8oALmpy0xXFTygw2zir95xRl/view?usp=sharing";
+    
+    // فتح الملف في نافذة/تبويب جديد
+    window.open(pdfUrl, '_blank');
+}
+
+
+
+
+
+
 
 // ============================================================
 // عرض صفحة الأسئلة (10 أسئلة في كل صفحة)
